@@ -1238,7 +1238,7 @@ function cizOzet() {
   const el = $('[data-gorunum="ozet"]');
   const yazdirOlur = location.protocol === "file:" || /github\.io$/.test(location.hostname);
   const blok = (bas, maddeler) => `<div class="card"><h3>${bas}</h3><ul>${maddeler.map((m) => `<li>${kalin(m)}</li>`).join("")}</ul></div>`;
-  const ust = `<div class="row yazdir-gizle" style="justify-content:space-between"><div><h2>${esc(C.ad)} · özet</h2><p class="small muted">Sınav sabahı son bakış için. ${yazdirOlur ? "" : "Yazdırmak için bilgisayardaki dosyayı ya da GitHub linkini açıp ⌘P'ye bas."}</p></div>${yazdirOlur ? `<button type="button" class="btn primary" id="yazdir">Yazdır</button>` : ""}</div>`;
+  const ust = `<div class="row yazdir-gizle" style="justify-content:space-between"><div><h2>${esc(C.ad)} · özet</h2><p class="small muted">Sınav sabahı son bakış için. ${yazdirOlur ? "" : "Yazdırmak için bilgisayardaki dosyayı ya da GitHub linkini açıp ⌘P'ye bas."}</p></div><div class="row">${/github\.io$/.test(location.hostname) ? `<a class="btn" href="ozet/${C.id}.pdf" target="_blank" rel="noopener">PDF olarak aç</a>` : ""}${yazdirOlur ? `<button type="button" class="btn primary" id="yazdir">Yazdır</button>` : ""}</div></div>`;
   let ic;
   if (arapcaMi()) {
     ic = `<div class="card">${tablo("zamir", { ezber: false })}</div>
